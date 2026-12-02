@@ -139,6 +139,8 @@ def ante_wager() -> int:
                 print("You must bet at least $1.")
             elif ante > balance:
                 print("Bet exceeds available balance.")
+            elif ante == balance:
+                print("Bet is equal to available balance. Please bet at least one less.")
             else: 
                 balance -= ante
                 return ante
@@ -353,4 +355,3 @@ def three_card_poker():
                         break
     balance = 100
 
-three_card_poker()
