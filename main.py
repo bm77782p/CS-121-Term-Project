@@ -130,25 +130,51 @@ def high_card(hand: list) -> tuple:
     return hand[0]
 
 def ante_wager() -> int:
-    """Asks the user how much they'd like to bet on the ante. Keeps asking until a valid number is entered."""
+    """Asks the user how much they'd like to bet on the ante (minimum of $5). Keeps asking until a valid number is entered."""
     global balance
     while True:
         try:
             ante = int(input("Ante Wager: "))
-            if ante <= 0:
-                print("You must bet at least $1.")
-            elif ante > balance:
-                print("Bet exceeds available balance.")
-            elif ante == balance:
-                print("Bet is equal to available balance. Please bet at least one less.")
+            if ante < 5:
+                print("You must bet at least the table minimum ($5).")
+            elif ante > balance / 2:
+                print("Bet exceeds half of available balance.")
             else: 
                 balance -= ante
+                print(f"Balance: {balance}")
                 return ante
         except ValueError:
             print("Not a valid number. Try again.")
 
-def play_wager() -> int:
-    """Asks the user if they'd like to play or fold. If they choose to play, they must make a play bet, which will be returned. If they choose to fold, return 0."""
+def pair_plus_wager(ante: int) -> int:
+    """Asks the user to place an optional Pair Plus side bet. If they do, they can input any eligible amount. This bet will pay out based on the player's hand ranking."""
+    global balance
+    if balance - ante >= 5:
+        while True:
+            side_bet = input("Pair Plus (Optional): ")
+            if side_bet == "":
+                return 0
+            else:
+                try:
+                    side_bet = int(side_bet)
+                    if side_bet == 0:
+                        return 0
+                    elif side_bet < 5:
+                        print("You must bet at least the table minimum ($5).")
+                        continue
+                    elif side_bet > balance - ante:
+                        print("Insufficient Funds. Try again.")
+                        continue
+                    else:
+                        balance -= side_bet
+                        print(f"Balance: {balance}")
+                        return side_bet
+                except ValueError:
+                    print("Not a valid number. Try again")
+                    continue
+
+def play_or_fold(ante: int) -> int:
+    """Asks the user if they'd like to play or fold. If they choose to play, they must make a play bet that is equal to the ante. If they choose to fold, return 0."""
     global balance
     while True:
         play_or_fold = input("Enter 'P' if you'd like to keep playing. Enter 'F' if you'd like to fold: ")
@@ -157,41 +183,44 @@ def play_wager() -> int:
         else:
             print("Not a valid answer. Try again.")
     if play_or_fold == 'P':
-        while True:
-            try:
-                play = int(input("Play Wager: "))
-                if play <= 0:
-                    print("You must bet at least $1.")
-                elif play > balance:
-                    print("Bet exceeds available balance.")
-                else: 
-                    balance -= play
-                    return play
-            except ValueError:
-                print("Not a valid number. Try again.")
+        print(f"Play Wager: {ante}")
+        balance -= ante
+        print(f"Balance: {balance}")
+        return ante
     else:
+        print("You folded.")
+        print(f"Balance: {balance}")
         return 0
 
-def ante_bonus(hand: list, ante: int):
-    """Adds an ante bonus to the player's balance based on what hand ranking they have and returns the ante bonus. If no bonus, return 0."""
+def ante_bonus(player_hand: list, ante: int):
+    """Adds an ante bonus to the player's balance based on what hand ranking they have and prints the bonus, if applicable. Straight pays 1 to 1 on the ante, Three-of-a-Kind pays 4:1 on the ante, and Straight Flush pays 5:1 on the ante."""
     global balance
-    # Straight Flush: pays 5:1 on the ante
-    if hand_ranking(hand) == 5:
-        bonus = ante * 5
+    if hand_ranking(player_hand) >= 3:
+        if hand_ranking(player_hand) == 5:
+            bonus = ante * 5
+        elif hand_ranking(player_hand) == 4:
+            bonus = ante * 4
+        elif hand_ranking(player_hand) == 3:
+            bonus = ante
+        print(f"Ante Bonus: {bonus}")
         balance += bonus
-        return bonus
-    # Three-of-a-Kind: pays 4:1 on the ante
-    elif hand_ranking(hand) == 4:
-        bonus = ante * 4
-        balance += bonus
-        return bonus
-    # Straight: pays 1:1 on the ante
-    elif hand_ranking(hand) == 3:
-        bonus = ante
-        balance += bonus
-        return bonus
-    else:
-        return 0
+
+def pair_plus_bonus(player_hand: list, pair_plus: int):
+    """Pays the player based on their hand ranking and Pair Plus side bet. Pair pays 1 to 1, Flush pays 3 to 1, Straight pays 6 to 1, Three-of-a-Kind pays 30 to 1, and Straight Flush pays 40 to 1."""
+    global balance
+    if type(pair_plus) is int and pair_plus != 0 and hand_ranking(player_hand) != 0:
+        if hand_ranking(player_hand) == 5:
+            bonus = pair_plus * 40
+        elif hand_ranking(player_hand) == 4:
+            bonus = pair_plus * 30
+        elif hand_ranking(player_hand) == 3:
+            bonus = pair_plus * 6
+        elif hand_ranking(player_hand) == 2:
+            bonus = pair_plus * 3
+        elif hand_ranking(player_hand) == 1:
+            bonus = pair_plus
+        print(f"Pair Plus Bonus: {pair_plus + bonus}")
+        balance += (pair_plus + bonus)
 
 def compare_hands(player_hand: list, dealer_hand: list) -> str:
     """Compares the player's hand to the dealer's hand and returns the string "Player", "Dealer", or "Push" depending on who won the round (or if it was a tie)."""
@@ -279,8 +308,10 @@ def compare_hands(player_hand: list, dealer_hand: list) -> str:
                     return "Push"
 
 def is_queen_high(dealer_hand: list) -> bool:
-    """Takes the dealer's hand as an input and returns True or False based on whether or not the dealer's hand is at least queen-high. If the dealer's hand is not at least queen-high, the player is paid """
-    if rank(high_card(dealer_hand)) >= 12:
+    """Takes the dealer's hand as an input and returns True or False based on whether or not the dealer's hand is at least queen-high if the hand has no hand ranking. If the dealer's hand is not at least queen-high, the player is paid 1 to 1 on the ante and the play wager pushes."""
+    if hand_ranking(dealer_hand) > 0:
+        return True
+    elif rank(high_card(dealer_hand)) >= 12:
         return True
     else:
         return False
@@ -302,9 +333,10 @@ def three_card_poker():
     while True:
         print(f"Balance: {balance}")
         ante = ante_wager()
+        pair_plus = pair_plus_wager(ante)
         player, dealer = draw_cards()
         print(f"Your Hand: {player}")
-        play = play_wager()
+        play = play_or_fold(ante)
         if play == 0:
             if play_again():
                 print()
@@ -316,7 +348,8 @@ def three_card_poker():
             if is_queen_high(dealer) == False:
                 print(f"Dealer does not qualify. You win 1 to 1 on the ante and your play wager pushes.")
                 balance += (ante * 2 + play)
-                print(f"Ante Bonus: {ante_bonus(player, ante)}")
+                ante_bonus(player, ante)
+                pair_plus_bonus(player, pair_plus)
                 print(f"Balance: {balance}")
                 if play_again():
                     print()
@@ -327,7 +360,8 @@ def three_card_poker():
                 if compare_hands(player, dealer) == "Player":
                     print("Your hand wins. You win 1 to 1 on the ante and on the play wager.")
                     balance += (ante * 2 + play * 2)
-                    print(f"Ante Bonus: {ante_bonus(player, ante)}")
+                    ante_bonus(player, ante)
+                    pair_plus_bonus(player, pair_plus)
                     print(f"Balance: {balance}")
                     if play_again():
                         print()
@@ -336,7 +370,8 @@ def three_card_poker():
                         break
                 elif compare_hands(player, dealer) == "Dealer":
                     print("Dealer's hand wins. You lose your wagers.")
-                    print(f"Ante Bonus: {ante_bonus(player, ante)}")
+                    ante_bonus(player, ante)
+                    pair_plus_bonus(player, pair_plus)
                     print(f"Balance: {balance}")
                     if play_again():
                         print()
@@ -346,7 +381,8 @@ def three_card_poker():
                 elif compare_hands(player, dealer) == "Push":
                     print("It's a tie. Your wagers push.")
                     balance += (ante + play)
-                    print(f"Ante Bonus: {ante_bonus(player, ante)}")
+                    ante_bonus(player, ante)
+                    pair_plus_bonus(player, pair_plus)
                     print(f"Balance: {balance}")
                     if play_again():
                         print()
@@ -354,4 +390,4 @@ def three_card_poker():
                     else:
                         break
     balance = 100
-
+three_card_poker()
