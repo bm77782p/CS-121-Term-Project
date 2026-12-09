@@ -222,6 +222,7 @@ def pair_plus_bonus(player_hand: list, pair_plus: int):
             bonus = pair_plus
         print(f"Pair Plus Bonus: {pair_plus + bonus}")
         balance += (pair_plus + bonus)
+        return (pair_plus + bonus)
 
 def compare_hands(player_hand: list, dealer_hand: list) -> str:
     """Compares the player's hand to the dealer's hand and returns the string "Player", "Dealer", or "Push" depending on who won the round (or if it was a tie)."""
@@ -385,4 +386,4 @@ def three_card_poker():
                 break
     balance = 100
 
-three_card_poker()
+# three_card_poker()
