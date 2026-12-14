@@ -318,9 +318,9 @@ while running:
     cpu_card_2 = pygame.transform.scale_by(pygame.image.load("assets/cards/CardBack.png").convert_alpha(), (area / 809497.33))
     cpu_card_3 = pygame.transform.scale_by(pygame.image.load("assets/cards/CardBack.png").convert_alpha(), (area / 809497.33))
 
-    player_card_1 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[0]).convert_alpha(), (area / 809497.33))
-    player_card_2 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[1]).convert_alpha(), (area / 809497.33))
-    player_card_3 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[2]).convert_alpha(), (area / 809497.33))
+    player_card_1 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[0]).convert_alpha(), (area / 809497.33 / 2))
+    player_card_2 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[1]).convert_alpha(), (area / 809497.33 / 2))
+    player_card_3 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[2]).convert_alpha(), (area / 809497.33 / 2))
 
     while card_draw_phase:
         screen.blit(start_screen, (0, 0))
@@ -357,9 +357,9 @@ while running:
 
     # Loop 3: playing the cards
 
-    cpu_card_1 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[0]).convert_alpha(), (area / 809497.33))
-    cpu_card_2 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[1]).convert_alpha(), (area / 809497.33))
-    cpu_card_3 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[2]).convert_alpha(), (area / 809497.33))
+    cpu_card_1 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[0]).convert_alpha(), (area / 809497.33 / 2))
+    cpu_card_2 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[1]).convert_alpha(), (area / 809497.33 / 2))
+    cpu_card_3 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[2]).convert_alpha(), (area / 809497.33 / 2))
 
     if compare_hands(player_hand, cpu_hand) == "Player":
         titletext3 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Your hand wins. You win 1 to 1 on the ante and on the play wager.", True, (255, 255, 255))
