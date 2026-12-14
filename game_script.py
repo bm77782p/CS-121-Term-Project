@@ -23,7 +23,6 @@ pygame.display.set_icon(pygame.image.load("assets/LuigiLogic.png"))
 pokertable = pygame.image.load("assets/TableBackground.jpg").convert()
 pokertable = pygame.transform.smoothscale_by(pokertable, (area / 3642738))
 
-print(width, height, area)
 superfont = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 42265.93))
 
 titletext = superfont.render("Welcome to three card poker!", True, (255, 255, 255))
