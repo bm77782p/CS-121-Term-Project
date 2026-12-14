@@ -176,10 +176,10 @@ def set_card_sprites(hand):
 # Button to swap music tracks
 music_toggle_image = pygame.image.load("assets/MusicSwitcher.png").convert()
 music_toggle_button = Button(120, 920, music_toggle_image, (area / 5203911.43))
-music_tracks = ["assets/LuigiBalatro.mp3",
-                "assets/Pi'illoCastle.mp3",
-                "assets/CastleFunk.mp3",
-                "assets/ToadTownBowser.mp3"]
+music_tracks = ["assets/audio/LuigiBalatro.mp3",
+                "assets/audio/Pi'illoCastle.mp3",
+                "assets/audio/CastleFunk.mp3",
+                "assets/audio/ToadTownBowser.mp3"]
 selected_track = 0
 
 # Play, fold and continue buttons
@@ -290,19 +290,19 @@ while running:
                             balance -= pair_plus
                             input_text = ""
                         else:
-                            titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = (area / 52039.11)).render("Invalid number. Please make sure your ante is divisible by 5.", True, (255, 255, 255))
+                            titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Invalid number. Please make sure your ante is divisible by 5.", True, (255, 255, 255))
                             input_text = ""
                     elif (int(input_text) > 0) and (int(input_text) == balance):
-                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = (area / 52039.11)).render("Invalid number. Please make sure your ante less than your balance.", True, (255, 255, 255))
+                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Invalid number. Please make sure your ante less than your balance.", True, (255, 255, 255))
                         input_text = ""
                     else:
-                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = (area / 52039.11)).render("Invalid number. Please make sure your ante is within your balance.", True, (255, 255, 255))
+                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Invalid number. Please make sure your ante is within your balance.", True, (255, 255, 255))
                         input_text = ""
                 else:
-                    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = (area / 52039.11)).render("Invalid number. Please input an integer.", True, (255, 255, 255))
+                    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Invalid number. Please input an integer.", True, (255, 255, 255))
                     input_text = ""
             except:
-                titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = (area / 52039.11)).render("Invalid number. Please input an integer.", True, (255, 255, 255))
+                titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Invalid number. Please input an integer.", True, (255, 255, 255))
                 input_text = ""
 
         pygame.display.flip()
