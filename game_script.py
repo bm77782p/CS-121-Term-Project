@@ -11,16 +11,20 @@ import time
 
 # Makes the game window.
 pygame.init()
-screen = pygame.display.set_mode((1500, 1000), pygame.SCALED)
+width = pygame.display.Info().current_w
+height = pygame.display.Info().current_h
+area = width * height
+screen = pygame.display.set_mode((width / 1.14, height / 1.07))
 pygame.display.set_caption("Luigi's Casino")
 pygame.display.set_icon(pygame.image.load("assets/LuigiLogic.png"))
 
 
 # Load fonts and images.
 pokertable = pygame.image.load("assets/TableBackground.jpg").convert()
-pokertable = pygame.transform.smoothscale_by(pokertable, 0.5)
+pokertable = pygame.transform.smoothscale_by(pokertable, (area / 3642738))
 
-superfont = pygame.font.Font("assets/SuperMario256.ttf", size = 46)
+print(width, height, area)
+superfont = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 42265.93))
 
 titletext = superfont.render("Welcome to three card poker!", True, (255, 255, 255))
 
@@ -60,7 +64,7 @@ class InputBox:
         self.rect = pygame.Rect(x - w // 2, y - h // 2, w, h)
         self.color = pygame.Color('lightskyblue3')
         self.text = text
-        self.txt_surface = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render(text, True, self.color)
+        self.txt_surface = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render(text, True, self.color)
         self.active = False
 
     def handle_event(self, event):
@@ -84,7 +88,7 @@ class InputBox:
                 else:
                     self.text += event.unicode
                 # Re-render the text.
-                self.txt_surface = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render(self.text, True, self.color)
+                self.txt_surface = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render(self.text, True, self.color)
 
     def update(self):
         # Resize the box if the text is too long.
@@ -171,7 +175,7 @@ def set_card_sprites(hand):
 
 # Button to swap music tracks
 music_toggle_image = pygame.image.load("assets/MusicSwitcher.png").convert()
-music_toggle_button = Button(120, 880, music_toggle_image, .35)
+music_toggle_button = Button(120, 920, music_toggle_image, (area / 5203911.43))
 music_tracks = ["assets/LuigiBalatro.mp3",
                 "assets/Pi'illoCastle.mp3",
                 "assets/CastleFunk.mp3",
@@ -179,9 +183,9 @@ music_tracks = ["assets/LuigiBalatro.mp3",
 selected_track = 0
 
 # Play, fold and continue buttons
-play_button = Button(612, 850, pygame.image.load("assets/PlayButton.png").convert(), .25)
-fold_button = Button(888, 850, pygame.image.load("assets/FoldButton.png").convert(), .25)
-continue_button = Button(750, 850, pygame.image.load("assets/ContinueButton.png").convert(), .25)
+play_button = Button((width / 2.79), (height / 1.26), pygame.image.load("assets/PlayButton.png").convert(), (area / 7285476))
+fold_button = Button((width / 1.92), (height / 1.26), pygame.image.load("assets/FoldButton.png").convert(), (area / 7285476))
+continue_button = Button((width / 2.28), (height / 1.19), pygame.image.load("assets/ContinueButton.png").convert(), (area / 7285476))
 
 
 
@@ -192,13 +196,13 @@ pygame.mixer.music.play(-1)
 
 # Develops the main screen, then copies it for later use.
 screen.blit(pokertable, (0, 0))
-screen.blit(titletext, titletext.get_rect(center=(1500 // 2, 50)))
+screen.blit(titletext, titletext.get_rect(center=((width / 1.14) // 2, (height / 21.34))))
 music_toggle_button.draw()
 start_screen = screen.copy()
 
 
 # Input boxes for both the ante value and the bet value (if the player chooses to play their hand)
-anteinput = InputBox(700, 500, 100, 40)
+anteinput = InputBox((width / 2.44), (height / 2.13), (width / 17.07), (height / 26.68))
 
 
 # Game loop!
@@ -206,19 +210,19 @@ running = True
 input_text = ""
 while running:
 
-    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Please input an ante value below.", True, (255, 255, 255))
-    titletext3 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Please input a bet value below.", True, (255, 255, 255))
+    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Please input an ante value below.", True, (255, 255, 255))
+    titletext3 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Please input a bet value below.", True, (255, 255, 255))
 
     # Loop 1: ante selector
     ante_unselected = True
     pair_plus_unselected = True
     while ante_unselected:
         screen.blit(start_screen, (0, 0))
-        balancetext = pygame.font.Font("assets/SuperMario256.ttf", size = 30).render(f"Balance: {balance} Chips", True, (255, 255, 255))
-        screen.blit(balancetext, balancetext.get_rect(center=(1300, 950)))
+        balancetext = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 60712.3)).render(f"Balance: {balance} Chips", True, (255, 255, 255))
+        screen.blit(balancetext, balancetext.get_rect(center=((width / 1.31), (height / 1.12))))
         music_toggle()
 
-        screen.blit(titletext2, titletext2.get_rect(center=(1500 // 2, 450)))
+        screen.blit(titletext2, titletext2.get_rect(center=((width / 1.14) // 2, (height / 2.37))))
         anteinput.draw()
         anteinput.update()
 
@@ -238,32 +242,32 @@ while running:
                             balance -= ante
                             input_text = ""
                         else:
-                            titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Invalid ante. Please make sure your ante is divisible by 5.", True, (255, 255, 255))
+                            titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Invalid ante. Please make sure your ante is divisible by 5.", True, (255, 255, 255))
                             input_text = ""
                     elif (int(input_text) > 0) and (int(input_text) == balance):
-                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Invalid ante. Please make sure your ante less than your balance.", True, (255, 255, 255))
+                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Invalid ante. Please make sure your ante less than your balance.", True, (255, 255, 255))
                         input_text = ""
                     else:
-                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Invalid ante. Please make sure your ante is within your balance.", True, (255, 255, 255))
+                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Invalid ante. Please make sure your ante is within your balance.", True, (255, 255, 255))
                         input_text = ""
                 else:
-                    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Invalid ante. Please input an integer.", True, (255, 255, 255))
+                    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Invalid ante. Please input an integer.", True, (255, 255, 255))
                     input_text = ""
             except:
-                titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Invalid ante. Please input an integer.", True, (255, 255, 255))
+                titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Invalid ante. Please input an integer.", True, (255, 255, 255))
                 input_text = ""
 
         pygame.display.flip()
 
-    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Please input an pair plus value below. Enter 0 to skip.", True, (255, 255, 255))
+    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Please input an pair plus value below. Enter 0 to skip.", True, (255, 255, 255))
 
     while pair_plus_unselected:
         screen.blit(start_screen, (0, 0))
-        balancetext = pygame.font.Font("assets/SuperMario256.ttf", size = 30).render(f"Balance: {balance} Chips", True, (255, 255, 255))
-        screen.blit(balancetext, balancetext.get_rect(center=(1300, 950)))
+        balancetext = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 60712.3)).render(f"Balance: {balance} Chips", True, (255, 255, 255))
+        screen.blit(balancetext, balancetext.get_rect(center=((width / 1.31), (height / 1.12))))
         music_toggle()
 
-        screen.blit(titletext2, titletext2.get_rect(center=(1500 // 2, 450)))
+        screen.blit(titletext2, titletext2.get_rect(center=((width / 1.14) // 2, (height / 2.37))))
         anteinput.draw()
         anteinput.update()
 
@@ -286,19 +290,19 @@ while running:
                             balance -= pair_plus
                             input_text = ""
                         else:
-                            titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Invalid number. Please make sure your ante is divisible by 5.", True, (255, 255, 255))
+                            titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = (area / 52039.11)).render("Invalid number. Please make sure your ante is divisible by 5.", True, (255, 255, 255))
                             input_text = ""
                     elif (int(input_text) > 0) and (int(input_text) == balance):
-                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Invalid number. Please make sure your ante less than your balance.", True, (255, 255, 255))
+                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = (area / 52039.11)).render("Invalid number. Please make sure your ante less than your balance.", True, (255, 255, 255))
                         input_text = ""
                     else:
-                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Invalid number. Please make sure your ante is within your balance.", True, (255, 255, 255))
+                        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = (area / 52039.11)).render("Invalid number. Please make sure your ante is within your balance.", True, (255, 255, 255))
                         input_text = ""
                 else:
-                    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Invalid number. Please input an integer.", True, (255, 255, 255))
+                    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = (area / 52039.11)).render("Invalid number. Please input an integer.", True, (255, 255, 255))
                     input_text = ""
             except:
-                titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Invalid number. Please input an integer.", True, (255, 255, 255))
+                titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = (area / 52039.11)).render("Invalid number. Please input an integer.", True, (255, 255, 255))
                 input_text = ""
 
         pygame.display.flip()
@@ -310,27 +314,27 @@ while running:
     player_hand_sprites = set_card_sprites(player_hand)
     cpu_hand_sprites = set_card_sprites(cpu_hand)
 
-    cpu_card_1 = pygame.transform.scale_by(pygame.image.load("assets/cards/CardBack.png").convert_alpha(), 2.25)
-    cpu_card_2 = pygame.transform.scale_by(pygame.image.load("assets/cards/CardBack.png").convert_alpha(), 2.25)
-    cpu_card_3 = pygame.transform.scale_by(pygame.image.load("assets/cards/CardBack.png").convert_alpha(), 2.25)
+    cpu_card_1 = pygame.transform.scale_by(pygame.image.load("assets/cards/CardBack.png").convert_alpha(), (area / 809497.33))
+    cpu_card_2 = pygame.transform.scale_by(pygame.image.load("assets/cards/CardBack.png").convert_alpha(), (area / 809497.33))
+    cpu_card_3 = pygame.transform.scale_by(pygame.image.load("assets/cards/CardBack.png").convert_alpha(), (area / 809497.33))
 
-    player_card_1 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[0]).convert_alpha(), 2.25)
-    player_card_2 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[1]).convert_alpha(), 2.25)
-    player_card_3 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[2]).convert_alpha(), 2.25)
+    player_card_1 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[0]).convert_alpha(), (area / 809497.33))
+    player_card_2 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[1]).convert_alpha(), (area / 809497.33))
+    player_card_3 = pygame.transform.scale_by(pygame.image.load(player_hand_sprites[2]).convert_alpha(), (area / 809497.33))
 
     while card_draw_phase:
         screen.blit(start_screen, (0, 0))
-        balancetext = pygame.font.Font("assets/SuperMario256.ttf", size = 30).render(f"Balance: {balance} Chips", True, (255, 255, 255))
-        screen.blit(balancetext, balancetext.get_rect(center=(1300, 950)))
+        balancetext = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 60712.3)).render(f"Balance: {balance} Chips", True, (255, 255, 255))
+        screen.blit(balancetext, balancetext.get_rect(center=((width / 1.31), (height / 1.12))))
         music_toggle()
 
-        screen.blit(cpu_card_1, cpu_card_1.get_rect(center = (475, 300)))
-        screen.blit(cpu_card_2, cpu_card_2.get_rect(center = (750, 300)))
-        screen.blit(cpu_card_3, cpu_card_3.get_rect(center = (1025, 300)))
+        screen.blit(cpu_card_1, cpu_card_1.get_rect(center = ((width / 3.59), (height / 3.56))))
+        screen.blit(cpu_card_2, cpu_card_2.get_rect(center = ((width / 2.28), (height / 3.56))))
+        screen.blit(cpu_card_3, cpu_card_3.get_rect(center = ((width / 1.67), (height / 3.56))))
 
-        screen.blit(player_card_1, player_card_1.get_rect(center = (475, 600)))
-        screen.blit(player_card_2, player_card_2.get_rect(center = (750, 600)))
-        screen.blit(player_card_3, player_card_3.get_rect(center = (1025, 600)))
+        screen.blit(player_card_1, player_card_1.get_rect(center = ((width / 3.59), (height / 1.78))))
+        screen.blit(player_card_2, player_card_2.get_rect(center = ((width / 2.28), (height / 1.78))))
+        screen.blit(player_card_3, player_card_3.get_rect(center = ((width / 1.67), (height / 1.78))))
 
         play_button.draw()
         fold_button.draw()
@@ -353,24 +357,24 @@ while running:
 
     # Loop 3: playing the cards
 
-    cpu_card_1 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[0]).convert_alpha(), 2.25)
-    cpu_card_2 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[1]).convert_alpha(), 2.25)
-    cpu_card_3 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[2]).convert_alpha(), 2.25)
+    cpu_card_1 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[0]).convert_alpha(), (area / 809497.33))
+    cpu_card_2 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[1]).convert_alpha(), (area / 809497.33))
+    cpu_card_3 = pygame.transform.scale_by(pygame.image.load(cpu_hand_sprites[2]).convert_alpha(), (area / 809497.33))
 
     if compare_hands(player_hand, cpu_hand) == "Player":
-        titletext3 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Your hand wins. You win 1 to 1 on the ante and on the play wager.", True, (255, 255, 255))
+        titletext3 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Your hand wins. You win 1 to 1 on the ante and on the play wager.", True, (255, 255, 255))
         balance += ((ante*2) + (bet*2))
     elif compare_hands(player_hand, cpu_hand) == "Dealer":
-        titletext3 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("Dealer's hand wins. You lose your wagers.", True, (255, 255, 255))
+        titletext3 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Dealer's hand wins. You lose your wagers.", True, (255, 255, 255))
     elif compare_hands(player_hand, cpu_hand) == "Push":
-        titletext3 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("It's a tie. Your wagers push.", True, (255, 255, 255))
+        titletext3 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("It's a tie. Your wagers push.", True, (255, 255, 255))
         balance += ((ante*2) + bet)
 
     pair_plus_winnings = pair_plus_bonus(player_hand, pair_plus)
     if pair_plus_winnings == None:
         pair_plus_winnings = 0
     balance += pair_plus_winnings
-    titletext3 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render(f"You gained {pair_plus_winnings} chips from your pair plus wager.", True, (255, 255, 255))
+    titletext4 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render(f"You gained {pair_plus_winnings} chips from your pair plus wager.", True, (255, 255, 255))
 
 
     ante = 0
@@ -379,19 +383,20 @@ while running:
     
     while card_check_phase:
         screen.blit(start_screen, (0, 0))
-        balancetext = pygame.font.Font("assets/SuperMario256.ttf", size = 30).render(f"Balance: {balance} Chips", True, (255, 255, 255))
-        screen.blit(balancetext, balancetext.get_rect(center=(1300, 950)))
+        balancetext = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 60712.3)).render(f"Balance: {balance} Chips", True, (255, 255, 255))
+        screen.blit(balancetext, balancetext.get_rect(center=((width / 1.31), (height / 1.12))))
         music_toggle()
 
-        screen.blit(cpu_card_1, cpu_card_1.get_rect(center = (475, 300)))
-        screen.blit(cpu_card_2, cpu_card_2.get_rect(center = (750, 300)))
-        screen.blit(cpu_card_3, cpu_card_3.get_rect(center = (1025, 300)))
+        screen.blit(cpu_card_1, cpu_card_1.get_rect(center = ((width / 3.59), (height / 3.56))))
+        screen.blit(cpu_card_2, cpu_card_2.get_rect(center = ((width / 2.28), (height / 3.56))))
+        screen.blit(cpu_card_3, cpu_card_3.get_rect(center = ((width / 1.67), (height / 3.56))))
 
-        screen.blit(player_card_1, player_card_1.get_rect(center = (475, 600)))
-        screen.blit(player_card_2, player_card_2.get_rect(center = (750, 600)))
-        screen.blit(player_card_3, player_card_3.get_rect(center = (1025, 600)))
+        screen.blit(player_card_1, player_card_1.get_rect(center = ((width / 3.59), (height / 1.78))))
+        screen.blit(player_card_2, player_card_2.get_rect(center = ((width / 2.28), (height / 1.78))))
+        screen.blit(player_card_3, player_card_3.get_rect(center = ((width / 1.67), (height / 1.78))))
 
-        screen.blit(titletext3, titletext3.get_rect(center = (750, 775)))
+        screen.blit(titletext3, titletext3.get_rect(center = ((width / 2.28), (height / 1.38))))
+        screen.blit(titletext4, titletext4.get_rect(center = ((width / 2.28), (height / 1.29))))
 
         continue_button.draw()
         if continue_button.click():
@@ -408,15 +413,15 @@ while running:
 
     if balance <= 0:
         loss = True
-        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = 35).render("You've run out of chips. You lose!", True, (255, 255, 255))
+        titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("You've run out of chips. You lose!", True, (255, 255, 255))
     else:
         loss = False
 
     while loss:
         screen.blit(start_screen, (0, 0))
-        balancetext = pygame.font.Font("assets/SuperMario256.ttf", size = 30).render(f"Balance: {balance} Chips", True, (255, 255, 255))
-        screen.blit(balancetext, balancetext.get_rect(center=(1300, 950)))
-        screen.blit(titletext2, titletext2.get_rect(center=(1500 // 2, 450)))
+        balancetext = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 60712.3)).render(f"Balance: {balance} Chips", True, (255, 255, 255))
+        screen.blit(balancetext, balancetext.get_rect(center=((width / 1.31), (height / 1.12))))
+        screen.blit(titletext2, titletext2.get_rect(center=((width / 1.14) // 2, (height / 2.37))))
         music_toggle()
 
         
