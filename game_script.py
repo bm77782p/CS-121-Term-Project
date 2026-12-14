@@ -259,7 +259,7 @@ while running:
 
         pygame.display.flip()
 
-    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Please input an pair plus value below. Enter 0 to skip.", True, (255, 255, 255))
+    titletext2 = pygame.font.Font("assets/SuperMario256.ttf", size = int(area / 52039.11)).render("Please input a pair plus value below. Enter 0 to skip.", True, (255, 255, 255))
 
     while pair_plus_unselected:
         screen.blit(start_screen, (0, 0))
