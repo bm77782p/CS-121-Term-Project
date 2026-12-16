@@ -345,6 +345,7 @@ while running:
             card_draw_phase = False
 
         if fold_button.click():
+            bet = 0
             card_check_phase = False
             card_draw_phase = False
 
